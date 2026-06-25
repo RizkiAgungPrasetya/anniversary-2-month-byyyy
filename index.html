@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bbyyy ❤️ Happy 2 Months Anniversary</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --rose:#e8426e;
+  --blush:#ffd6e0;
+  --cream:#fff5f7;
+  --deep:#2d0a14;
+  --gold:#d4956a;
+}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--deep);font-family:'Lato',sans-serif;overflow-x:hidden}
+
+/* ── CANVAS SPARKLES ── */
+#sparkle-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+/* ── HERO ── */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#1a0510 0%,#3d0f22 50%,#1a0510 100%);
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(232,66,110,.22) 0%,transparent 70%);
+}
+.hero-inner{position:relative;z-index:2;text-align:center;padding:40px 24px}
+.tag{
+  display:inline-block;font-family:'Lato',sans-serif;font-size:.75rem;letter-spacing:.25em;
+  text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);
+  padding:6px 18px;border-radius:999px;margin-bottom:28px;
+  animation:fadeUp .8s ease both;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;font-size:clamp(2.8rem,8vw,6rem);
+  color:#fff;line-height:1.1;
+  animation:fadeUp .9s .15s ease both;
+}
+.hero h1 em{color:var(--rose);font-style:italic}
+.hero-sub{
+  font-size:1.1rem;color:rgba(255,255,255,.65);margin-top:18px;line-height:1.7;
+  animation:fadeUp .9s .3s ease both;
+}
+.hero-date{
+  display:inline-block;margin-top:28px;padding:10px 24px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+  border-radius:99px;color:#fff;font-size:.9rem;letter-spacing:.05em;
+  animation:fadeUp .9s .45s ease both;
+}
+.scroll-cta{
+  display:block;margin:40px auto 0;width:44px;height:44px;border:2px solid rgba(255,255,255,.3);
+  border-radius:50%;line-height:42px;font-size:1.2rem;cursor:pointer;text-align:center;
+  animation:bounce 2s 1.5s infinite,fadeUp .9s .6s ease both;
+  color:#fff;text-decoration:none;transition:border-color .3s;
+}
+.scroll-cta:hover{border-color:var(--rose)}
+
+/* ── COUNTER ── */
+.counter-section{
+  background:linear-gradient(135deg,var(--rose),#c0305a);
+  padding:56px 24px;text-align:center;position:relative;z-index:1;
+}
+.counter-label{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:12px}
+.counter-num{
+  font-family:'Playfair Display',serif;font-size:clamp(3rem,10vw,7rem);color:#fff;font-weight:700;
+  text-shadow:0 4px 30px rgba(0,0,0,.25);
+}
+.counter-unit{font-size:1rem;color:rgba(255,255,255,.8);letter-spacing:.1em;margin-top:8px}
+.music-btn{
+  margin-top:28px;display:inline-flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);
+  color:#fff;padding:12px 28px;border-radius:999px;cursor:pointer;
+  font-family:'Lato',sans-serif;font-size:.95rem;letter-spacing:.04em;
+  transition:background .3s,transform .2s;
+}
+.music-btn:hover{background:rgba(255,255,255,.25);transform:scale(1.04)}
+.music-btn svg{width:18px;height:18px;fill:#fff}
+
+/* ── GALLERY ── */
+.gallery-section{padding:80px 24px;max-width:1200px;margin:auto}
+.section-label{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);margin-bottom:10px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);color:var(--deep);margin-bottom:40px}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:auto;
+  gap:14px;
+}
+.gallery-grid .g-item{position:relative;overflow:hidden;border-radius:14px;cursor:pointer;background:#eee}
+.gallery-grid .g-item:nth-child(1){grid-column:span 2;aspect-ratio:16/9}
+.gallery-grid .g-item:nth-child(2){aspect-ratio:1}
+.gallery-grid .g-item:nth-child(5){grid-column:span 2;aspect-ratio:16/9}
+.gallery-grid .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.25,.46,.45,.94)}
+.gallery-grid .g-item:hover img{transform:scale(1.07)}
+.g-caption{
+  position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6) 0%,transparent 50%);
+  display:flex;align-items:flex-end;padding:16px;opacity:0;transition:opacity .3s;
+}
+.g-item:hover .g-caption{opacity:1}
+.g-caption span{color:#fff;font-size:.9rem;font-weight:300;letter-spacing:.05em}
+
+/* ── LIGHTBOX ── */
+.lightbox{
+  position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:9999;
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.lightbox.active{display:flex}
+.lightbox img{max-width:90vw;max-height:85vh;border-radius:10px;object-fit:contain}
+.lb-close{position:fixed;top:20px;right:28px;font-size:2rem;color:#fff;cursor:pointer;z-index:10000;line-height:1}
+.lb-close:hover{color:var(--rose)}
+.lb-caption{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.7);font-size:.9rem;text-align:center}
+
+/* ── TIMELINE ── */
+.timeline-section{
+  background:linear-gradient(160deg,#1a0510,#3d0f22);
+  padding:80px 24px;
+}
+.timeline-inner{max-width:680px;margin:auto}
+.timeline-section .section-label{color:var(--gold)}
+.timeline-section .section-title{color:#fff}
+.tl-list{position:relative;margin-top:32px;padding-left:32px}
+.tl-list::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:rgba(232,66,110,.3)}
+.tl-item{position:relative;margin-bottom:36px;opacity:0;transform:translateX(-20px);transition:opacity .6s,transform .6s}
+.tl-item.visible{opacity:1;transform:none}
+.tl-dot{
+  position:absolute;left:-32px;top:6px;width:16px;height:16px;
+  border-radius:50%;background:var(--rose);border:3px solid #3d0f22;
+  box-shadow:0 0 0 3px var(--rose);
+}
+.tl-year{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.tl-text{color:rgba(255,255,255,.85);font-size:1.05rem;line-height:1.5}
+
+/* ── LETTER ── */
+.letter-section{padding:80px 24px;max-width:720px;margin:auto;text-align:center}
+.letter-card{
+  background:#fff;border-radius:24px;padding:48px 40px;
+  box-shadow:0 20px 60px rgba(232,66,110,.12);
+  border-top:4px solid var(--rose);
+  position:relative;overflow:hidden;
+}
+.letter-card::before{
+  content:'❝';font-family:'Playfair Display',serif;font-size:8rem;color:var(--blush);
+  position:absolute;top:-20px;left:20px;line-height:1;z-index:0;
+}
+.letter-body{
+  position:relative;z-index:1;font-family:'Playfair Display',serif;
+  font-size:1.1rem;color:#555;line-height:1.9;font-style:italic;
+}
+.letter-sign{margin-top:28px;color:var(--rose);font-weight:700;font-size:1.05rem;font-style:normal;font-family:'Lato',sans-serif}
+
+/* ── FOOTER ── */
+footer{
+  background:#1a0510;text-align:center;padding:40px 24px;
+  font-size:.85rem;color:rgba(255,255,255,.35);letter-spacing:.05em;
+}
+footer strong{color:var(--rose)}
+
+/* ── FLOATING HEARTS (CSS only) ── */
+.petals-wrap{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.petal{
+  position:absolute;top:-40px;font-size:1.2rem;opacity:0;
+  animation:petalFall linear infinite;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@keyframes petalFall{
+  0%{opacity:.8;transform:translateY(0) rotate(0deg)}
+  100%{opacity:0;transform:translateY(110vh) rotate(720deg)}
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid .g-item:nth-child(1),.gallery-grid .g-item:nth-child(5){grid-column:span 2}
+  .letter-card{padding:32px 24px}
+  .letter-card::before{font-size:6rem}
+}
+</style>
+</head>
+<body>
+
+<!-- Floating petals -->
+<div class="petals-wrap" id="petals"></div>
+<canvas id="sparkle-canvas"></canvas>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="tag">💌 Spesial Untuk Bbyyy</div>
+    <h1>Happy <em>2 Months</em><br>Anniversary</h1>
+    <p class="hero-sub">Dua bulan yang penuh cerita, tawa, dan cinta<br>yang terasa seperti selamanya ❤️</p>
+    <div class="hero-date">📅 26 April 2026 — Awal Semua Cerita</div>
+    <a href="#main" class="scroll-cta">↓</a>
+  </div>
+</section>
+
+<!-- ══ COUNTER ══ -->
+<section class="counter-section" id="main">
+  <div class="counter-label">Sudah Bersama Selama</div>
+  <div class="counter-num" id="cnum">0</div>
+  <div class="counter-unit">Hari &nbsp;·&nbsp; <span id="chour">0</span> Jam &nbsp;·&nbsp; <span id="cmin">0</span> Menit</div>
+  <button class="music-btn" onclick="toggleMusic()" id="musicBtn">
+    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    <span>Play Musik</span>
+  </button>
+  <audio id="music" loop><source src="lagu.mp3" type="audio/mpeg"></audio>
+</section>
+
+<!-- ══ GALLERY ══ -->
+<section class="gallery-section">
+  <div class="section-label">📸 Kenangan Kita</div>
+  <div class="section-title">Galeri Foto</div>
+  <div class="gallery-grid" id="gallery"></div>
+</section>
+
+<!-- ══ TIMELINE ══ -->
+<section class="timeline-section">
+  <div class="timeline-inner">
+    <div class="section-label">💫 Perjalanan Kita</div>
+    <div class="section-title">Timeline Cerita</div>
+    <div class="tl-list">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">🎮 Awal yang Tidak Terduga</div>
+        <div class="tl-text">Siapa sangka sebuah game bisa jadi awal dari segalanya? Di antara ribuan pemain di Roblox, entah kenapa kita bertemu — dan aku nggak mau berpura-pura itu kebetulan biasa. Mungkin memang semesta yang atur pertemuan itu.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">📱 Pindah ke Instagram</div>
+        <div class="tl-text">Dari dunia game, kita pindah ke Instagram — dan di sana semuanya terasa lebih nyata. Pertama kali teleponan, aku nggak nyangka bisa sampai berjam-jam. Waktu terasa terbang kalau ngobrol sama kamu, sampai lupa malam sudah seberapa larut.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">💬 Pindah ke WhatsApp</div>
+        <div class="tl-text">Lama-lama kita pindah ke WhatsApp, dan obrolan kita semakin dalam. Nggak cuma basa-basi — kita mulai berbagi cerita yang lebih personal, lebih jujur, lebih sungguh-sungguh. Aku mulai cerita hal-hal yang jarang aku cerita ke siapa pun, dan kamu selalu dengerin dengan sabar.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">🤝 Saling Percaya</div>
+        <div class="tl-text">Lalu kamu pun mulai cerita ke aku. Tentang perasaanmu, tentang hari-harimu, tentang hal-hal kecil yang bikin kamu senang atau sedih. Dan aku sadar — ini bukan lagi sekadar kenal. Kita sudah saling percaya, saling menguatkan, saling ada. Tanpa disadari, hati kita sudah pelan-pelan terhubung.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">❤️ 26 April 2026 — Resmi Jadian</div>
+        <div class="tl-text">Hari itu aku nggak akan pernah lupa. Saat semua rasa yang selama ini diam-diam tumbuh akhirnya punya nama. Kita resmi — dan dunia terasa jauh lebih indah dari sebelumnya.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">🌹 1 Bulan Bersama</div>
+        <div class="tl-text">Satu bulan berlalu seperti mimpi yang nggak mau berakhir. Cinta ini bukan memudar — justru semakin hangat, semakin nyaman, semakin terasa seperti rumah.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-year">🎉 2 Bulan — Hari Ini</div>
+        <div class="tl-text">Dua bulan bersama, dan aku masih nggak habis pikir betapa beruntungnya aku punya kamu. Masih banyak cerita yang ingin kita tulis, masih banyak momen yang ingin kita kenang bersama. Dan aku ingin melewati semuanya — hanya sama kamu 💕</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LETTER ══ -->
+<section class="letter-section">
+  <div class="section-label">💌 Kata Hatiku</div>
+  <div class="section-title" style="text-align:center">Untuk Bbyyy Sayang</div>
+  <div class="letter-card" style="margin-top:32px">
+    <p class="letter-body">
+      Kalau dipikir-pikir, lucu juga ya. Dari sekian banyak orang di dunia, kita malah ketemu lewat Roblox. Awalnya cuma main game biasa, terus pindah ke Instagram, lanjut ke WhatsApp. Kelihatannya sederhana, tapi kalau diingat lagi, rasanya kayak kita pelan-pelan dipertemukan dengan cara yang nggak pernah kita duga. 🤍<br><br>
+
+      Aku masih ingat waktu pertama kali kita teleponan. Niatnya cuma sebentar, eh malah berjam-jam sampai lupa waktu. Dari situ aku mulai nyaman sama kamu. Cara kamu dengerin ceritaku, cara kamu selalu nyambung diajak ngobrol, hal-hal kecil itu yang bikin aku betah dan selalu nunggu kabar dari kamu.<br><br>
+
+      Aku juga senang karena kamu mau cerita banyak hal ke aku. Tentang harimu, tentang apa yang kamu rasain, bahkan hal-hal yang mungkin nggak semua orang tahu. Buat aku, itu berarti banget. Karena dari situ aku merasa dipercaya, dan aku bersyukur bisa jadi salah satu orang yang kamu pilih untuk berbagi cerita.<br><br>
+
+      Nggak kerasa ya, sekarang sudah dua bulan kita jalan bareng. Memang belum waktu yang lama, tapi selama dua bulan ini ada banyak momen yang bikin aku makin yakin kalau kehadiran kamu itu spesial. Kamu berhasil bikin hari-hariku lebih berwarna, lebih seru, dan jauh lebih bahagia.<br><br>
+
+      Terima kasih ya, Bbyyy. Terima kasih karena selalu ada, selalu sabar menghadapi aku, selalu bikin aku ketawa, dan selalu jadi tempat pulang setelah hari yang melelahkan. Aku senang bisa kenal kamu, senang bisa dekat sama kamu, dan senang karena sampai hari ini kita masih sama-sama.<br><br>
+
+      Semoga ke depannya kita masih punya banyak cerita yang bisa dibuat bareng, banyak tawa yang bisa dibagi, dan banyak kenangan manis yang bisa kita simpan. 🤍<br><br>
+
+      Happy 2nd Month Anniversary, sayang. Aku sayang kamu, lebih dari yang bisa aku ungkapin lewat kata-kata. 🥰💕
+    </p>
+    <div class="letter-sign">— Dari pacar bbyyy yang palingggg gantengggg❤️</div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <p>Made with <strong>❤️</strong> for <strong>Bbyyy</strong> &nbsp;·&nbsp; 26 April 2026 &nbsp;·&nbsp; Happy 2 Months Anniversary</p>
+</footer>
+
+<!-- ══ LIGHTBOX ══ -->
+<div class="lightbox" id="lb" onclick="closeLb(event)">
+  <span class="lb-close" onclick="closeLb()">✕</span>
+  <img id="lb-img" src="" alt="">
+  <div class="lb-caption" id="lb-cap"></div>
+</div>
+
+<script>
+// ── Gallery data ──
+const photos=[
+  {src:'foto1.jpeg',cap:'Awal Cerita ❤️'},
+  {src:'foto2.jpeg',cap:'Bahagia Bersama ✨'},
+  {src:'foto3.jpeg',cap:'Senyummu Indah 😊'},
+  {src:'foto4.jpeg',cap:'Momen Indah 🌸'},
+  {src:'foto5.jpeg',cap:'Selalu Bersama 💕'},
+  {src:'foto6.jpeg',cap:'Cerita Kita 📖'},
+  {src:'foto7.jpeg',cap:'Terima Kasih ❤️'},
+  {src:'foto8.jpeg',cap:'Tawa Kita 🥰'},
+  {src:'foto9.jpeg',cap:'Kenangan Indah 🌷'},
+  {src:'foto10.jpeg',cap:'Happy 2 Months ❤️'},
+];
+const grid=document.getElementById('gallery');
+photos.forEach((p,i)=>{
+  const el=document.createElement('div');
+  el.className='g-item';
+  el.innerHTML=`<img src="${p.src}" alt="${p.cap}" loading="lazy"><div class="g-caption"><span>${p.cap}</span></div>`;
+  el.addEventListener('click',()=>openLb(p.src,p.cap));
+  grid.appendChild(el);
+});
+
+// ── Lightbox ──
+function openLb(src,cap){
+  document.getElementById('lb-img').src=src;
+  document.getElementById('lb-cap').textContent=cap;
+  document.getElementById('lb').classList.add('active');
+}
+function closeLb(e){
+  if(!e||e.target===document.getElementById('lb')||e.target.classList.contains('lb-close'))
+    document.getElementById('lb').classList.remove('active');
+}
+
+// ── Counter ──
+const start=new Date('2026-04-26T00:00:00');
+function updateCounter(){
+  const diff=Date.now()-start;
+  const d=Math.floor(diff/86400000);
+  const h=Math.floor((diff%86400000)/3600000);
+  const m=Math.floor((diff%3600000)/60000);
+  document.getElementById('cnum').textContent=d;
+  document.getElementById('chour').textContent=h;
+  document.getElementById('cmin').textContent=m;
+}
+setInterval(updateCounter,1000);updateCounter();
+
+// ── Music ──
+let playing=false;
+const music=document.getElementById('music');
+function toggleMusic(){
+  if(playing){music.pause();playing=false;document.querySelector('.music-btn span').textContent='Play Musik';document.querySelector('.music-btn svg path').setAttribute('d','M8 5v14l11-7z');}
+  else{music.play();playing=true;document.querySelector('.music-btn span').textContent='Pause Musik';document.querySelector('.music-btn svg path').setAttribute('d','M6 19h4V5H6v14zm8-14v14h4V5h-4z');}
+}
+
+// ── Timeline scroll reveal ──
+const tlItems=document.querySelectorAll('.tl-item');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){e.target.style.transitionDelay=(i*.12)+'s';e.target.classList.add('visible')}
+  });
+},{threshold:.2});
+tlItems.forEach(el=>obs.observe(el));
+
+// ── Floating petals ──
+const petalEmojis=['❤️','🌸','💕','✨','💖','🌷','💗'];
+const wrap=document.getElementById('petals');
+function spawnPetal(){
+  const p=document.createElement('div');
+  p.className='petal';
+  p.textContent=petalEmojis[Math.floor(Math.random()*petalEmojis.length)];
+  p.style.left=Math.random()*100+'vw';
+  p.style.fontSize=(.8+Math.random()*.8)+'rem';
+  const dur=6+Math.random()*8;
+  p.style.animationDuration=dur+'s';
+  p.style.animationDelay=Math.random()*2+'s';
+  wrap.appendChild(p);
+  setTimeout(()=>p.remove(),(dur+2)*1000);
+}
+for(let i=0;i<8;i++)setTimeout(spawnPetal,i*500);
+setInterval(spawnPetal,1200);
+
+// ── Sparkle canvas ──
+const canvas=document.getElementById('sparkle-canvas');
+const ctx=canvas.getContext('2d');
+let sparks=[];
+function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}
+resizeCanvas();window.addEventListener('resize',resizeCanvas);
+function addSpark(x,y){
+  for(let i=0;i<6;i++){
+    sparks.push({x,y,vx:(Math.random()-.5)*3,vy:(Math.random()-.5)*3-1,
+      life:1,color:`hsl(${330+Math.random()*40},90%,70%)`});
+  }
+}
+document.addEventListener('mousemove',e=>{ if(Math.random()>.6)addSpark(e.clientX,e.clientY) });
+document.addEventListener('touchmove',e=>{ const t=e.touches[0];if(Math.random()>.4)addSpark(t.clientX,t.clientY) });
+function animSparks(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  sparks=sparks.filter(s=>s.life>0);
+  sparks.forEach(s=>{
+    ctx.save();ctx.globalAlpha=s.life;ctx.fillStyle=s.color;
+    ctx.beginPath();ctx.arc(s.x,s.y,2.5,0,Math.PI*2);ctx.fill();ctx.restore();
+    s.x+=s.vx;s.y+=s.vy;s.vy+=.05;s.life-=.025;
+  });
+  requestAnimationFrame(animSparks);
+}
+animSparks();
+</script>
+</body>
+</html>
